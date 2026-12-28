@@ -31,7 +31,7 @@ async function goToNextStep() {
   showStep(step);
   $("answer-form").hidden = true;
   $("error").hidden = true;
-  $("status").textContent = step < 2 ? `Preparing question ${step + 1} …` : "Checking your two answers …";
+  $("status").textContent = `${step < 2 ? `Preparing question ${step + 1}` : "Checking your two answers"} … This can take up to a minute.`;
 
   try {
     const data = await askInterviewer();

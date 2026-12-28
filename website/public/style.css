@@ -72,6 +72,7 @@ button.secondary:hover { background: var(--paper); }
 }
 .start-text > * + * { margin-top: 1.5rem; }
 .start-text p { max-width: 34rem; font-size: 1.3125rem; text-wrap: pretty; }
+.start-text .hint { font-size: 1.0625rem; }
 
 /* The visitor badge */
 .badge-area { position: relative; justify-self: center; width: min(100%, 19rem); transform: rotate(-4deg); transform-origin: 50% -30rem; }

@@ -19,14 +19,17 @@ The feedback step runs only after two answers.
 
 ## Settings
 
-The website needs **one** secret setting on Vercel. Choose one of the two:
+The website needs **one** secret setting on Vercel. Choose one of these:
 
 | Name | Value |
 | --- | --- |
 | `GEMINI_API_KEY` | A Gemini API key from [Google AI Studio](https://aistudio.google.com/api-keys) |
 | `GROQ_API_KEY` | A Groq API key from [console.groq.com/keys](https://console.groq.com/keys) |
+| `OPENROUTER_API_KEY` | An OpenRouter API key from [openrouter.ai/settings/keys](https://openrouter.ai/settings/keys) |
 
-If both are set, the website uses Gemini.
+If more than one is set, the website uses the first one in this list.
+
+OpenRouter: the free models work only if you allow free models in the [privacy settings](https://openrouter.ai/settings/privacy). Those models may use the text for training.
 
 Google's terms allow only the paid tier of the Gemini API for websites with users in the EEA, Switzerland or the UK.
 

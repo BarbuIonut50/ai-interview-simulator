@@ -2,6 +2,8 @@
 
 A practice interview about AI. It runs in an AI coding app on your own computer.
 
+There is also a simple website version: **https://ai-interview-simulator-website.vercel.app**
+
 ## How to use it
 
 1. Open this folder in Claude Code, Codex, or another app that reads `AGENTS.md`.

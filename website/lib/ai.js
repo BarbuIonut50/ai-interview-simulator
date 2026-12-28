@@ -3,7 +3,8 @@
 // GEMINI_API_KEY, then GROQ_API_KEY, then OPENROUTER_API_KEY.
 // The keys stay on the server. They are never sent to the browser.
 
-const SECONDS_PER_TRY = 25;
+const SECONDS_PER_TRY = 50;
+const SECONDS_BEFORE_NEXT_MODEL = 12;
 
 export class UserError extends Error {
   constructor(status, message) {
@@ -25,9 +26,10 @@ const readChat = (data) => ({
 });
 
 const FREE_MODELS = [
-  "prime-intellect/intellect-4:free",
   "nvidia/nemotron-3.5-super-vl:free",
+  "prime-intellect/intellect-4:free",
   "particle-ai/particle-1:free",
+  "nvidia/nemotron-3.5-lightning:free",
 ];
 
 const SERVICES = [
@@ -71,7 +73,6 @@ const SERVICES = [
     keyName: "OPENROUTER_API_KEY",
     url: () => "https://openrouter.ai/api/v1/chat/completions",
     headers: (key) => ({ Authorization: `Bearer ${key}` }),
-    // Free models can be slow or offline. If one does not answer, the next one gets a try.
     bodies: (prompt) =>
       (setting("OPENROUTER_MODEL") ? [setting("OPENROUTER_MODEL")] : FREE_MODELS).map((model) => ({
         model,
@@ -98,13 +99,13 @@ function explainError(status, details, keyName) {
 }
 
 // Returns { text } or { error, stop }.
-async function tryOnce(service, body) {
+async function tryOnce(service, body, stopSignal) {
   try {
     const response = await fetch(service.url(), {
       method: "POST",
       headers: { "Content-Type": "application/json", ...service.headers(setting(service.keyName)) },
       body: JSON.stringify(body),
-      signal: AbortSignal.timeout(SECONDS_PER_TRY * 1000),
+      signal: AbortSignal.any([stopSignal, AbortSignal.timeout(SECONDS_PER_TRY * 1000)]),
     });
     if (!response.ok) {
       const details = (await response.text()).slice(0, 800);
@@ -117,9 +118,42 @@ async function tryOnce(service, body) {
     if (!answer) return { error: new UserError(502, "The AI service sent an empty reply. Try again.") };
     return { text: answer };
   } catch (error) {
-    console.error("No answer from the AI service:", body.model ?? "", error.message);
+    if (!stopSignal.aborted) console.error("No answer from the AI service:", body.model ?? "", error.message);
     return { error: new UserError(502, "The AI service did not answer in time. Wait a moment, then try again.") };
   }
+}
+
+// Free models can be slow or offline. If a model fails, or needs too long, the next one starts.
+// The first good answer wins, and the other requests are stopped.
+function firstGoodAnswer(service, bodies) {
+  return new Promise((resolve, reject) => {
+    const stop = new AbortController();
+    let next = 0;
+    let running = 0;
+    let timer;
+
+    const finish = (callback, value) => {
+      clearTimeout(timer);
+      stop.abort();
+      callback(value);
+    };
+
+    const startNext = async () => {
+      clearTimeout(timer);
+      const body = bodies[next++];
+      if (next < bodies.length) timer = setTimeout(startNext, SECONDS_BEFORE_NEXT_MODEL * 1000);
+      running++;
+      const result = await tryOnce(service, body, stop.signal);
+      running--;
+      if (stop.signal.aborted) return;
+      if (result.text) finish(resolve, result.text);
+      else if (result.stop) finish(reject, result.error);
+      else if (next < bodies.length) startNext();
+      else if (running === 0) finish(reject, result.error);
+    };
+
+    startNext();
+  });
 }
 
 // prompt: { system, user, effort: "low" | "medium" }
@@ -128,12 +162,5 @@ export async function askAI(prompt) {
   if (!service) {
     throw new UserError(500, "The website has no API key yet. Add a key in the Vercel settings, then deploy again.");
   }
-
-  let result;
-  for (const body of service.bodies(prompt)) {
-    result = await tryOnce(service, body);
-    if (result.text) return result.text;
-    if (result.stop) break;
-  }
-  throw result.error;
+  return firstGoodAnswer(service, service.bodies(prompt));
 }

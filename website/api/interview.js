@@ -6,67 +6,11 @@
 //   2 rounds -> feedback
 // Feedback is only possible after two answers.
 
+import { askAI, UserError } from "../lib/ai.js";
 import { findTopic, pickTopic } from "../lib/topics.js";
 
-const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
-const MODEL = process.env.GROQ_MODEL || "openai/gpt-oss-120b";
 const MAX_QUESTION = 600;
 const MAX_ANSWER = 2000;
-
-class UserError extends Error {
-  constructor(status, message) {
-    super(message);
-    this.status = status;
-  }
-}
-
-async function askAI({ system, user, maxTokens, effort, temperature }) {
-  const key = (process.env.GROQ_API_KEY || "").trim();
-  if (!key) {
-    throw new UserError(500, "The website has no API key yet. Add GROQ_API_KEY in the Vercel settings, then deploy again.");
-  }
-
-  let response;
-  try {
-    response = await fetch(GROQ_URL, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        model: MODEL,
-        messages: [
-          { role: "system", content: system },
-          { role: "user", content: user },
-        ],
-        temperature,
-        max_completion_tokens: maxTokens,
-        reasoning_effort: effort,
-        include_reasoning: false,
-      }),
-      signal: AbortSignal.timeout(45_000),
-    });
-  } catch (error) {
-    console.error("Groq could not be reached:", error.message);
-    throw new UserError(502, "The AI service did not answer. Wait a moment, then try again.");
-  }
-
-  if (!response.ok) {
-    console.error("Groq error:", response.status, (await response.text()).slice(0, 500));
-    if (response.status === 401) {
-      throw new UserError(500, "The API key is not correct. Check GROQ_API_KEY in the Vercel settings, then deploy again.");
-    }
-    if (response.status === 429) {
-      throw new UserError(429, "The free AI service has reached its limit. Wait one minute, then try again. If it still does not work, try again tomorrow.");
-    }
-    throw new UserError(502, "The AI service had a problem. Wait a moment, then try again.");
-  }
-
-  const data = await response.json();
-  const choice = data.choices?.[0];
-  if (choice?.finish_reason === "length") throw new UserError(502, "The reply was cut off. Try again.");
-  const text = choice?.message?.content?.trim();
-  if (!text) throw new UserError(502, "The AI service sent an empty reply. Try again.");
-  return text;
-}
 
 async function makeQuestion(rounds) {
   const topic = pickTopic(rounds.map((round) => round.topic.id));
@@ -89,9 +33,7 @@ async function makeQuestion(rounds) {
         ? "Level: basic. Ask what something is, or how it works."
         : "Level: harder. Describe a short business situation and ask what the candidate would do or advise.",
     ].join("\n"),
-    maxTokens: 1000,
     effort: "low",
-    temperature: 0.9,
   });
 
   const question = text.replace(/\s+/g, " ").replace(/^["“]|["”]$/g, "").slice(0, MAX_QUESTION);
@@ -135,9 +77,7 @@ async function makeFeedback(rounds) {
         ].join("\n"),
       )
       .join("\n\n"),
-    maxTokens: 2500,
     effort: "medium",
-    temperature: 0.2,
   });
 
   return {

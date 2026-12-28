@@ -1,0 +1,7 @@
+{
+  "name": "ai-interview-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A two-question AI job interview, with feedback from an LLM."
+}

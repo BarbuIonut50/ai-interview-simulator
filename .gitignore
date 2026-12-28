@@ -1,0 +1,20 @@
+# Full video transcripts: only on my computer
+video-transcripts/*.txt
+
+# Empty files, not used
+course-anthropic/
+
+# Practice interview, not for the hand-in
+interviews/interview-2026-12-28-1511.md
+
+# The assignment text from the teacher
+Simulation.md
+
+# Pictures that Claude sent me
+Claude outputs/
+
+# Secrets and tools
+.env
+.env.*
+node_modules/
+.vercel/

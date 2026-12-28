@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI interview practice</title>
+  <meta name="description" content="Practise a job interview about AI. Two questions, one at a time, then feedback.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='3' width='22' height='26' rx='3' fill='%230b6b4f'/%3E%3Crect x='12' y='6' width='8' height='3' rx='1.5' fill='%23fff'/%3E%3Crect x='8' y='13' width='16' height='13' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preload" href="/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+
+    <section id="start" class="start">
+      <div class="start-text">
+        <h1>Practise your AI job interview</h1>
+        <p>You are applying for a business job that involves AI. The interviewer asks two questions and then tells you how you did.</p>
+        <button id="start-button" type="button">Start the interview</button>
+      </div>
+      <div class="badge-area" aria-hidden="true">
+        <div class="lanyard"></div>
+        <div class="badge">
+          <div class="badge-top"><span class="slot"></span>Candidate</div>
+          <div class="badge-body">
+            <p class="badge-role">Business role with AI</p>
+            <p>Two questions, one at a time</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="interview" class="room" hidden>
+      <ol class="steps" id="steps">
+        <li>Question 1</li>
+        <li>Question 2</li>
+        <li>Feedback</li>
+      </ol>
+
+      <p id="status" class="status" role="status"></p>
+
+      <div id="error" class="error" role="alert" hidden>
+        <p id="error-text"></p>
+        <button id="retry-button" type="button">Try again</button>
+      </div>
+
+      <form id="answer-form" hidden novalidate>
+        <h2 id="question" tabindex="-1"></h2>
+        <label for="answer">Your answer</label>
+        <textarea id="answer" rows="7" maxlength="2000" aria-describedby="question hint"></textarea>
+        <p id="hint" class="hint">Two to four sentences is enough. Spelling does not count.</p>
+        <button type="submit">Send answer</button>
+      </form>
+    </section>
+
+    <section id="feedback" class="room" hidden>
+      <h1 id="feedback-title" tabindex="-1">Your feedback</h1>
+      <div id="feedback-text" class="feedback-text"></div>
+
+      <h2>Videos to review</h2>
+      <ul id="review"></ul>
+
+      <div class="actions">
+        <button id="download-button" type="button">Download the interview</button>
+        <button id="again-button" type="button" class="secondary">Start a new interview</button>
+      </div>
+
+      <details>
+        <summary>Read your questions and answers</summary>
+        <div id="history"></div>
+      </details>
+
+      <p class="hint">An AI wrote this feedback. It can make mistakes, so check important points in the videos.</p>
+    </section>
+
+  </main>
+  <noscript><p class="status">This website needs JavaScript. Turn it on in your browser settings, then reload the page.</p></noscript>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

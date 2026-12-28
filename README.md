@@ -1,0 +1,20 @@
+# AI Job Interview Simulator (project version)
+
+A practice interview about AI. It runs in an AI coding app on your own computer.
+
+## How to use it
+
+1. Open this folder in Claude Code, Codex, or another app that reads `AGENTS.md`.
+2. Start a new chat.
+3. Type: `start interview`
+4. Answer 6 questions, one at a time.
+5. Read your feedback. The interview is saved in the `interviews` folder.
+
+## How it works
+
+- `AGENTS.md` tells the AI what this project is, and when to start.
+- `.agents/skills/ai-interview/SKILL.md` holds the steps of the interview.
+- `knowledge/` holds the study notes. The questions and the feedback come from these notes.
+- `video-transcripts/` is the place for the full transcripts. They are not in the online project. The notes were written from them.
+- `interviews/` holds your saved interviews.
+- `website/` holds the separate website version. It has its own README.

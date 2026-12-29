@@ -1,0 +1,32 @@
+AI interview, website version
+Date: 29 December 2026 at 14:18
+
+QUESTION 1
+How do you choose the right business application for a business problem?
+
+ANSWER
+First I look at the business problem. Then I choose the tool that fits it. I check if we really need it, if it works with our systems, if we have the right people, and if it is worth the total cost. Generative AI is not always the right choice.
+
+QUESTION 2
+A small company wants to use a reasoning model for every customer email, even though most emails are simple and the model is slower and more expensive; what would you advise?
+
+ANSWER
+I would advise the company to find an optimal decision , as if most of the email are simple we can keep a low cost decent model and transfer more complicated questions either to a better model or human operators
+
+FEEDBACK
+Question 1: Correct
+Strength: You start with the business problem and then choose the tool. You also check needs, integration with systems, skills, and total cost, and you note that generative AI is not always the right choice.
+Missing or wrong: Nothing important.
+A strong answer: Start with the business problem, then choose the tool that fits. Check needs, capabilities, integration, skills, return on investment, and total cost of ownership. Remember that generative AI is not right for every problem, such as a financial forecast.
+
+Question 2: Correct
+Strength: You advise against using a reasoning model for simple emails. You suggest using a low-cost model for simple work and sending complicated questions to a better model or a human.
+Missing or wrong: Nothing important.
+A strong answer: Do not use a reasoning model for every email. Use a smaller, cheaper model for simple emails, and route complex, multi-step questions to a reasoning model or a human. Reasoning models are slower and more expensive, so they are best for hard problems.
+
+What to review
+Review when it is worth paying more for advanced AI models and when a simpler statistical or machine learning model is enough.
+
+VIDEOS TO REVIEW
+Selecting business applications: Select the right AI use case for your business - https://www.youtube.com/watch?v=C1ecR-sIE1A
+Reasoning models: What Are Large Reasoning Models? - https://www.youtube.com/watch?v=enLbj0igyx4
